@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind v4 theme — point font-sans at the next/font Inter variable so
+ * every component using `font-sans` (and the body's default sans) renders
+ * Inter. Pat 2026-04-30 wants the whole dashboard easier to read.
+ */
+@theme {
+  --font-sans:
+    var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Slightly looser default line-height + tabular numbers globally so figures
+   stay aligned in tables and KPI cards. */
+body {
+  font-feature-settings: "cv11", "ss01", "ss03";
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.015em;
+}
+
+/* Hot list — semantic CSS variables used by the /components/sheet/*
+   primitives. */
+:root {
+  --surface: #14171c;
+  --surface-2: #1a1d23;
+  --surface-3: #1f232a;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #f5f5f7;
+  --text-muted: #a1a1aa;
+  --text-faint: #71717a;
+  --accent: #fbbf24;
+  --accent-2: #22c55e;
+  --accent-3: #3b82f6;
+  --danger: #ef4444;
+  --success-bg: rgba(34, 197, 94, 0.06);
+  --success-border: rgba(34, 197, 94, 0.4);
+  --success-text: #4ade80;
+  --warning-bg: rgba(251, 191, 36, 0.06);
+  --warning-border: rgba(251, 191, 36, 0.4);
+  --warning-text: #fbbf24;
+  --danger-bg: rgba(239, 68, 68, 0.06);
+  --danger-border: rgba(239, 68, 68, 0.4);
+  --danger-text: #f87171;
+}
+
+/* Minimal btn classes used by the ported sheet components */
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 6px; font-size: 12px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+.btn:hover { background: var(--surface-2); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-ghost { border-color: transparent; }
+.btn-primary { background: var(--accent); color: #0b0d10; border-color: var(--accent); font-weight: 700; }
+.btn-primary:hover { background: #f59e0b; }
+
+/* ─── Ops Command Center (Ops view) — design tokens ──────────
+ * Design tokens for the /ops route. These variables coexist
+ * with the dashboard's --surface,
+ * --text-muted etc. above and intentionally use different
+ * names (--surface-base, --surface-card …) so neither overrides
+ * the other. Owned by src/components/command-center/*.
+ */
+:root {
+  /* Surface hierarchy */
+  --surface-base: #0a0c0f;
+  --surface-sidebar: #0c0e12;
+  --surface-card: #11141a;
+  --surface-hover: rgba(255, 255, 255, 0.02);
+  --surface-active: rgba(255, 255, 255, 0.04);
+  --surface-elevated: #1a1d24;
+
+  /* Border hierarchy */
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-default: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.12);
+  --border-focus: rgba(96, 165, 250, 0.5);
+
+  /* Text hierarchy */
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --text-tertiary: #9ca3af;
+  --text-dim: #4b5563;
+  --text-ghost: #374151;
+
+  /* Accents */
+  --accent-blue: #3b82f6;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+  --accent-violet: #8b5cf6;
+  --accent-cyan: #06b6d4;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-dropdown: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --color-surface-base: var(--surface-base);
+  --color-surface-sidebar: var(--surface-sidebar);
+  --color-surface-card: var(--surface-card);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-dim: var(--text-dim);
+  --color-text-ghost: var(--text-ghost);
+}
+
+/* TipTap editor styling — used by command-center MiniEditor only */
+.tiptap-editor p {
+  color: #d1d5db;
+  line-height: 1.625;
+  margin-top: 0.125rem;
+  margin-bottom: 0.125rem;
+  font-size: 0.875rem;
+}
+.tiptap-editor ul {
+  list-style-type: disc;
+  margin-left: 1rem;
+}
+.tiptap-editor ol {
+  list-style-type: decimal;
+  margin-left: 1rem;
+}
+.tiptap-editor li {
+  color: #d1d5db;
+  font-size: 0.875rem;
+}
+.tiptap-editor a {
+  color: #60a5fa;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tiptap-editor h3 {
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+.tiptap-editor h3:first-child {
+  margin-top: 0;
+}
+.tiptap-editor ul[data-type="taskList"] {
+  margin-left: 0;
+  list-style: none;
+}
+.tiptap-editor .is-editor-empty::before {
+  color: #4b5563;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Inline editable text hover state */
+.inline-editable {
+  cursor: text;
+  border-radius: 0.125rem;
+  padding-left: 0.125rem;
+  padding-right: 0.125rem;
+  margin-left: -0.125rem;
+  margin-right: -0.125rem;
+  transition: background-color 150ms ease-out;
+}
+.inline-editable:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Gradient progress bar */
+.gradient-progress {
+  background: linear-gradient(to right, #06b6d4, #10b981);
+}
+
